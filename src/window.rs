@@ -1,4 +1,5 @@
 use xilem::style::Style;
+use xilem::WindowOptions;
 
 pub fn spawn_application_window() {
     app_main();
@@ -7,14 +8,15 @@ pub fn spawn_application_window() {
 fn app_main() 
 { // ----------------------------------------------------
     let event_loop = xilem::EventLoop::with_user_event();
+    let application_state = ();
     // --------------------------------------------------
-    let app = xilem::Xilem::new
+    let app = xilem::Xilem::new_simple
     ( // ------------------------------------------------
-        (), |_state: &mut ()|
-        { xilem::view::flex(()).padding(0.0) }
+        application_state, |_state: &mut ()|
+        { xilem::view::flex_col(()).padding(0.0) }, WindowOptions::new("Druid Tool")
     ); // -----------------------------------------------
 
-    app.run_windowed
-    (event_loop, "Druid Tool".into())
+    app.run_in
+    (event_loop)
         .expect("failed to create application window");
 } // ----------------------------------------------------
