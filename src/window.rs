@@ -5,15 +5,20 @@ pub fn spawn_application_window() {
     app_main();
 }
 
+#[derive(Default)]
+struct AppState {
+    count: u32,
+}
+
 fn app_main() 
 { // ----------------------------------------------------
     let event_loop = xilem::EventLoop::with_user_event();
-    let application_state = ();
+    let application_state = AppState::default();
     // --------------------------------------------------
     let app = xilem::Xilem::new_simple
     ( // ------------------------------------------------
-        application_state, |_state: &mut ()|
-        { xilem::view::flex_col(()).padding(0.0) }, WindowOptions::new("Druid Tool")
+        application_state, |state: &mut AppState|
+        { xilem::view::flex_col((xilem::view::prose(state.count.to_string()),)).padding(0.0) }, WindowOptions::new("Druid Tool")
     ); // -----------------------------------------------
 
     app.run_in
