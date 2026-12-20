@@ -18,14 +18,20 @@ fn app_main()
     // --------------------------------------------------
     let app = xilem::Xilem::new_simple
     ( // ------------------------------------------------
-        application_state, |state: &mut AppState|
-        { xilem::view::flex_col(ComponentsState::new(state).prose()).padding(100.0) }, WindowOptions::new("Druid Tool")
+        application_state, layout, WindowOptions::new("Druid Tool")
+
     ); // -----------------------------------------------
 
     app.run_in
     (event_loop)
         .expect("failed to create application window");
 } // ----------------------------------------------------
+
+fn layout(state: &mut AppState) -> impl xilem::WidgetView<AppState> + use<>
+{ // ----------------------------------------------------------------------
+    xilem::view::flex_col
+    (ComponentsState::new(state).prose()).padding(100.0)
+} // ----------------------------------------------------------------------
 
 fn init() -> (xilem::EventLoopBuilder, AppState) {
     let event_loop = xilem::EventLoop::with_user_event();
