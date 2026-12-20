@@ -1,5 +1,6 @@
 use xilem::style::Style;
 use xilem::WindowOptions;
+use crate::components::ComponentsState;
 
 pub fn spawn_application_window() {
     app_main();
@@ -18,7 +19,7 @@ fn app_main()
     let app = xilem::Xilem::new_simple
     ( // ------------------------------------------------
         application_state, |state: &mut AppState|
-        { xilem::view::flex_col((xilem::view::prose(state.count.to_string()),)).padding(0.0) }, WindowOptions::new("Druid Tool")
+        { xilem::view::flex_col(ComponentsState::new(state.count).prose()).padding(100.100) }, WindowOptions::new("Druid Tool")
     ); // -----------------------------------------------
 
     app.run_in
