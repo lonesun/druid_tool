@@ -13,8 +13,8 @@ pub struct AppState {
 
 fn app_main() 
 { // ----------------------------------------------------
-    let event_loop = xilem::EventLoop::with_user_event();
-    let application_state = AppState::default();
+    let (event_loop, application_state) = init();
+    
     // --------------------------------------------------
     let app = xilem::Xilem::new_simple
     ( // ------------------------------------------------
@@ -26,3 +26,9 @@ fn app_main()
     (event_loop)
         .expect("failed to create application window");
 } // ----------------------------------------------------
+
+fn init() -> (xilem::EventLoopBuilder, AppState) {
+    let event_loop = xilem::EventLoop::with_user_event();
+    let application_state = AppState::default();
+    (event_loop, application_state)
+}
