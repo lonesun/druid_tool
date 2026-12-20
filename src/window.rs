@@ -7,8 +7,8 @@ pub fn spawn_application_window() {
 }
 
 #[derive(Default)]
-struct AppState {
-    count: u32,
+pub struct AppState {
+    pub count: u32,
 }
 
 fn app_main() 
@@ -19,7 +19,7 @@ fn app_main()
     let app = xilem::Xilem::new_simple
     ( // ------------------------------------------------
         application_state, |state: &mut AppState|
-        { xilem::view::flex_col(ComponentsState::new(state.count).prose()).padding(100.100) }, WindowOptions::new("Druid Tool")
+        { xilem::view::flex_col(ComponentsState::new(state).prose()).padding(100.0) }, WindowOptions::new("Druid Tool")
     ); // -----------------------------------------------
 
     app.run_in
