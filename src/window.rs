@@ -8,7 +8,7 @@ pub fn spawn_application_window() {
 
 #[derive(Default)]
 pub struct AppState {
-    pub count: u32,
+    pub count: Option<u32>,
 }
 
 fn app_main() 
