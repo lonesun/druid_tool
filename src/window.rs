@@ -27,6 +27,24 @@ fn app_main()
         .expect("failed to create application window");
 } // ----------------------------------------------------
 
+/// Sets the layout for the app window.
+/// 
+/// ---
+/// ## Logic
+/// `AppState` is the master controller for the app, while `ComponentsState`
+/// simply displays what it holds; so the latter holds an `Option<u32>`, as well.
+/// `layout()` is passed to `Xilem::new_simple` as an `FnMut` callback that
+/// returns an `impl xilem::WidgetView<AppState>`. Whenever `AppState` changes,
+/// Xilem calls `layout()` again and diffs the returned view tree to keep the
+/// UI in sync.
+/// 
+/// ## Notes
+/// This is a small function, but its signature touches some fairly advanced
+/// Rust features, so it is worth tinkering with. For example, try deleting
+/// `+ use<>` and see what happens; in Rust 2024, `impl Trait` return types
+/// capture input lifetimes by default, so `+ use<>` tells the compiler the
+/// returned view does not borrow `state`. The compiler and Clippy are your
+/// friends, so don't be afraid to break things in a controlled manner.
 fn layout(state: &mut AppState) -> impl xilem::WidgetView<AppState> + use<>
 { // ----------------------------------------------------------------------
     xilem::view::flex_col
