@@ -1,4 +1,4 @@
 fn main() {
-    druid_tool::guide::introduction();
-    druid_tool::window::spawn_application_window();
+    // allows other applications to construct from the same base
+    druid_tool::main_shell();
 }
