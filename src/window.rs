@@ -1,6 +1,6 @@
 use xilem::style::Style;
 use xilem::WindowOptions;
-use crate::components::ComponentsState;
+use crate::components::{BarGraphData, ComponentsState, bar_graph};
 
 pub fn spawn_application_window() {
     app_main();
@@ -9,6 +9,7 @@ pub fn spawn_application_window() {
 #[derive(Default)]
 pub struct AppState {
     pub count: Option<u32>,
+    pub graph: BarGraphData,
 }
 
 fn app_main() 
@@ -48,11 +49,18 @@ fn app_main()
 fn layout(state: &mut AppState) -> impl xilem::WidgetView<AppState> + use<>
 { // ----------------------------------------------------------------------
     xilem::view::flex_col
-    (ComponentsState::new(state).prose()).padding(100.0)
+    ((ComponentsState::new(state).prose(), bar_graph(&state.graph))).padding(100.0)
 } // ----------------------------------------------------------------------
 
 fn init() -> (xilem::EventLoopBuilder, AppState) {
     let event_loop = xilem::EventLoop::with_user_event();
-    let application_state = AppState::default();
+    let application_state = AppState { graph: load_graph(), ..AppState::default() };
     (event_loop, application_state)
 }
+
+fn load_graph() -> BarGraphData
+{ // ----------------------------------------------------------------------
+    let from_arg = std::env::args().nth(1).and_then(|p| std::fs::read_to_string(p).ok());
+    let from_env = std::env::var("TREASURER_GRAPH_JSON").ok();
+    from_arg.or(from_env).and_then(|j| BarGraphData::from_json(&j).ok()).unwrap_or_else(BarGraphData::sample)
+} // ----------------------------------------------------------------------
