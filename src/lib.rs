@@ -13,7 +13,7 @@ pub mod window;
 /// which means other crates can't control the loop to render their own content,
 /// but it still provides a simple entry point and a good anchoring point for
 /// other apps to grow around it.
-pub fn main_shell() {
-    guide::introduction();
-    window::spawn_application_window();
-}
+    pub fn main_shell() {
+        guide::introduction();
+        window::spawn_application_window();
+    }
