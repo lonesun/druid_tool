@@ -13,7 +13,11 @@ pub mod window;
 /// which means other crates can't control the loop to render their own content,
 /// but it still provides a simple entry point and a good anchoring point for
 /// other apps to grow around it.
+pub struct MainShell;
+impl MainShell {
+    pub fn new() -> Self { Self }
     pub fn main_shell() {
         guide::introduction();
         window::spawn_application_window();
     }
+}
