@@ -1,5 +1,5 @@
 use serde::Deserialize;
-use xilem::masonry::properties::types::{AsUnit, CrossAxisAlignment};
+use xilem::masonry::layout::AsUnit; use xilem::masonry::properties::types::CrossAxisAlignment;
 use xilem::style::Style;
 use xilem::{Color, WidgetView};
 use crate::window::AppState;
@@ -16,7 +16,7 @@ impl ComponentsState
     pub fn new(state: &AppState) -> Self
     { Self { count: state.count } }
 
-    pub fn prose(&self) -> xilem::view::Prose
+    pub fn prose(&self) -> impl WidgetView<AppState> + use<>
     { let count = self.count; xilem::view::prose(count.map_or_else(String::new, |count| count.to_string())) }
 } // ------------------------------------------------------------------
 
@@ -58,7 +58,7 @@ fn bar_column(bar: &Bar) -> impl WidgetView<AppState> + use<>
 { // ------------------------------------------------------------------
     let height = (bar.ratio.clamp(0.0, 1.0) * BAR_MAX_HEIGHT).max(4.0);
     let count  = xilem::view::label(bar.value.to_string()).text_size(12.0);
-    let pillar = xilem::view::sized_box(xilem::view::label("")).width(BAR_WIDTH.px()).height(height.px()).background_color(BAR_COLOR).corner_radius(4.0);
+    let pillar = xilem::view::sized_box(xilem::view::label("")).width(BAR_WIDTH.px()).height(height.px()).background_color(BAR_COLOR).corner_radius(4.0.px());
     let name   = xilem::view::label(bar.label.clone()).text_size(11.0);
     xilem::view::flex_col((count, pillar, name)).gap(6.px())
 } // ------------------------------------------------------------------

@@ -1,3 +1,4 @@
+use xilem::masonry::layout::AsUnit;
 use xilem::style::Style;
 use xilem::WindowOptions;
 use crate::components::{BarGraphData, ComponentsState, bar_graph};
@@ -49,7 +50,7 @@ fn app_main()
 fn layout(state: &mut AppState) -> impl xilem::WidgetView<AppState> + use<>
 { // ----------------------------------------------------------------------
     xilem::view::flex_col
-    ((ComponentsState::new(state).prose(), bar_graph(&state.graph))).padding(100.0)
+    ((ComponentsState::new(state).prose(), bar_graph(&state.graph))).padding(100.0.px())
 } // ----------------------------------------------------------------------
 
 fn init() -> (xilem::EventLoopBuilder, AppState) {
